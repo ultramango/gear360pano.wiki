@@ -1,10 +1,12 @@
 # About
 
-Small experiment with processing raw panorama video to stitched video using streams. This approach saves you a lot of disk space compared to converting video to image and stitching images individually.
+Small experiment with processing raw panorama video to stitched video using streams. This approach saves you a lot of disk space compared to converting video to images and stitching them individually.
 
-Note: commands and gists used here might not work with the current or future versions of gear360pano script(s).
+Note: commands and gists used here might not work with the current or future versions of gear360pano script(s), correct them to suite your needs.
 
 # How
+
+The idea is simple:
 
     ffmpeg-decode-to-stream | stitch-this-image | ffmpeg-encode-from-stream
 
@@ -27,3 +29,7 @@ Here's a gist link to script that does that: https://gist.github.com/ultramango/
 # Speed
 
 This approach will be slower since there's extra step of converting raw image to jpeg. Test on a single small file show: 38 s ("traditional" script) vs 45 s (this approach).
+
+# Better Solution
+
+Best if ```ffmpeg``` had a possibility to run external command to process a frame and then encode it, this would allow the processing to shrink to one (long) command only and would be probably the fastest.
